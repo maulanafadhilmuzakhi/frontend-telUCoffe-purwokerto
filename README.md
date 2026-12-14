@@ -52,8 +52,12 @@ Base URL: `VITE_API_URL` (default `http://localhost:5000/api`).
 | Transaksi | `POST /transactions` (body: `items`, `paymentMethod`, opsional `notes`) |
 | Stok | `POST /ingredients/:id/restock` (manager) |
 | Antrean | `GET /orders`, `PATCH /orders/:id/status` (barista/manager) |
-| Prediksi | `GET /forecast` (manager; butuh `DS_FORECAST_URL` di backend) |
+| Prediksi | `GET /forecast` (manager; backend meneruskan data ke layanan AI di `AI_FORECAST_URL`) |
 
 Data di-refresh otomatis setiap 20 detik dan bisa di-refresh manual lewat tombol di header. Stok **tidak** dikurangi di frontend — backend melakukan auto-deduct di dalam transaksi database, lalu frontend memuat ulang data. Jika layanan forecasting belum dikonfigurasi, halaman prediksi menampilkan pesan yang jelas, bukan data palsu.
 
 Semua error ditampilkan sebagai toast atau pesan inline; tidak ada state "real-time" yang dipalsukan.
+
+## Deploy
+
+Frontend bisa di-deploy gratis tanpa kartu kredit ke **Vercel Hobby** atau **Cloudflare Pages**. Build command `npm run build`, output directory `dist`, dan environment variable `VITE_API_URL` harus menunjuk ke backend yang sudah live. Langkah lengkap ada di [`DEPLOYMENT.md`](./DEPLOYMENT.md). Panduan penggunaan staf ada di [`PANDUAN_PENGGUNAAN.md`](./PANDUAN_PENGGUNAAN.md).
